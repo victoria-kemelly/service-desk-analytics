@@ -3,6 +3,7 @@
 > ⚠️ Dados 100% fictícios, criados para fins de portfólio (empresa fictícia "Nexo Indústria S.A.").
 > As estimativas de impacto são simulações feitas com esses dados, não garantias.
 
+
 **Pergunta principal:** onde está o gargalo no atendimento e o que fazer para cumprir o SLA?
 
 ---
