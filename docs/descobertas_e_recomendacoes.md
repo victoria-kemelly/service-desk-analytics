@@ -16,6 +16,8 @@
 | 3 | O SLA do ERP **cai pela metade entre agosto e outubro** (de ~70% para ~35%) e se recupera em novembro. As outras equipes não tiveram a mesma queda. *Hipótese: implantação de um módulo novo, que gerou mais chamados e mais complexos para a mesma equipe.* | `sql/05_sla_por_mes.sql` |
 | 4 | O **e-mail** é o canal mais lento para a primeira resposta (**1 h 54 min** em média, cerca de **35 vezes** mais que o Chatbot) e tem a menor resolução no 1º contato (**52,4%**, contra **76,1%** do Chatbot). | `sql/06_desempenho_por_canal.sql` |
 | 5 | Apenas **2 das 10 categorias** (as de ERP) concentram **57%** dos chamados fora do prazo (**927 de 1.627**), um típico efeito de Pareto. | `sql/07_gargalo_por_categoria.sql` |
+| 6 | Cumprir o prazo é decisivo para a satisfação: **81,3%** dos clientes atendidos dentro do SLA ficam satisfeitos, contra **39,6%** fora dele (**41,7 pontos** de diferença). A nota média cai de **4,17** para **3,14**. | `sql/08_csat_vs_sla.sql` |
+| 7 | Na equipe de ERP, os 3 atendentes têm desempenho **muito parecido** (SLA de 57,7% a 59,8%, tempo médio de 30 a 32 h, de 730 a 768 chamados cada). O problema **não é individual**: está no **processo e na relação entre demanda e capacidade** da equipe. | `sql/09_ranking_atendentes.sql` |
 
 ---
 
@@ -23,7 +25,7 @@
 
 ### 1. Reforçar a equipe de ERP nos períodos de pico
 - **Problema:** o ERP concentra 57% dos atrasos, e o SLA da equipe cai para ~35% entre agosto e outubro.
-- **Ação:** plano de capacidade para picos previsíveis (implantações e fechamentos), com reforço temporário ou plantão; base de conhecimento e treinamento do N1 para resolver dúvidas simples de pedidos e pagamentos sem escalar.
+- **Ação:** revisar o processo da equipe com **análise de causa raiz** dos chamados de ERP, separando as demandas simples (que poderiam ser resolvidas no N1, com base de conhecimento e treinamento) das realmente complexas; avaliar a **capacidade da equipe versus a demanda** e criar um plano para picos previsíveis (implantações e fechamentos), com reforço temporário ou plantão.
 - **Impacto estimado:** se o ERP mantivesse em ago–out o seu desempenho normal (68,4%), o SLA geral subiria para ~**88,9%**. Se o ERP chegasse a **80%** no ano todo, o SLA geral iria para ~**90,9%**, cumprindo a meta.
 
 ### 2. Acelerar a primeira resposta do e-mail
@@ -32,6 +34,6 @@
 - **Impacto esperado:** atendimento inicial mais rápido e maior resolução no 1º contato.
 
 ### 3. Alertar antes de o prazo estourar
-- **Problema:** cumprir o prazo é o que mais pesa na satisfação (a confirmar na consulta de CSAT × SLA).
+- **Problema:** cumprir o prazo é o que mais pesa na satisfação: 81,3% de clientes satisfeitos dentro do SLA contra 39,6% fora dele.
 - **Ação:** alerta no painel de chamados em risco (ex.: 80% do prazo consumido) e reunião semanal rápida sobre chamados em risco e backlog.
 - **Impacto esperado:** agir antes do estouro, protegendo o SLA e a satisfação.
