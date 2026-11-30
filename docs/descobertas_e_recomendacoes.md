@@ -19,6 +19,7 @@
 | 6 | Cumprir o prazo é decisivo para a satisfação: **81,3%** dos clientes atendidos dentro do SLA ficam satisfeitos, contra **39,6%** fora dele (**41,7 pontos** de diferença). A nota média cai de **4,17** para **3,14**. | `sql/08_csat_vs_sla.sql` |
 | 7 | Na equipe de ERP, os 3 atendentes têm desempenho **muito parecido** (SLA de 57,7% a 59,8%, tempo médio de 30 a 32 h, de 730 a 768 chamados cada). O problema **não é individual**: está no **processo e na relação entre demanda e capacidade** da equipe. | `sql/09_ranking_atendentes.sql` |
 | 8 | **Setembro (1.320) e outubro (1.275)** foram os meses com mais chamados abertos, coincidindo com a queda do SLA do ERP. Porém, em **agosto** o volume foi normal (1.086) e o SLA do ERP já tinha caído, então o **volume sozinho não explica** a queda: a **complexidade** dos chamados também pesou. Em **dezembro**, o saldo entre abertos e resolvidos foi o maior do ano (**+74**), deixando um backlog para janeiro. | `sql/10_evolucao_mensal.sql` |
+| 9 | Chamados abertos na **sexta-feira depois das 14h** ficam fora do prazo em **61% a 69%** dos casos, contra 4% a 17% nos demais horários. Eles são só **6%** dos chamados, mas respondem por **33%** de todos os estouros de SLA (536 de 1.627), porque atravessam o fim de semana e o SLA é contado em horas corridas. | `notebooks/02_analise_exploratoria.ipynb` |
 
 ---
 
@@ -38,3 +39,10 @@
 - **Problema:** cumprir o prazo é o que mais pesa na satisfação: 81,3% de clientes satisfeitos dentro do SLA contra 39,6% fora dele.
 - **Ação:** alerta no painel de chamados em risco (ex.: 80% do prazo consumido) e reunião semanal rápida sobre chamados em risco e backlog.
 - **Impacto esperado:** agir antes do estouro, protegendo o SLA e a satisfação.
+
+### 4. Tratar o "efeito sexta-feira" na regra e na operação
+- **Problema:** chamados abertos na sexta após as 14h respondem por 33% dos estouros de SLA, porque o fim de semana entra na contagem.
+- **Ação (regra):** revisar o SLA para contar **horas úteis** e definir prazos por tipo de serviço no **catálogo de serviços**, de acordo com a complexidade de cada um. Assim o indicador fica justo com a equipe.
+- **Ação (operação):** criar um **plantão ou uma regra de prioridade na sexta à tarde** para os chamados críticos e de alta prioridade, para que o cliente não espere o fim de semana inteiro.
+- **Impacto estimado:** se esses chamados tivessem o mesmo desempenho dos outros dias (~9% fora do prazo), o SLA geral subiria de 87,1% para ~**90,8%**, batendo a meta.
+- **Cuidado:** mudar só a regra melhora o número, mas não a experiência do cliente. Por isso as duas ações devem andar juntas.
