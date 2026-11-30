@@ -1,0 +1,6 @@
+id_prioridade,prioridade,prazo_sla_horas
+1,Crítica,4.0
+2,Alta,8.0
+3,Média,24.0
+4,Baixa,48.0
+5,Não informada,

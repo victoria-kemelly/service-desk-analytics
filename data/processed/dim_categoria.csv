@@ -1,0 +1,11 @@
+id_categoria,categoria,grupo
+1,Acesso a sistemas,Acessos
+2,Dúvidas gerais,Geral
+3,E-mail e Teams,Geral
+4,ERP - Pagamentos e custos,ERP
+5,ERP - Pedidos de compra,ERP
+6,Hardware e equipamentos,Infraestrutura
+7,Impressoras,Geral
+8,Instalação de software,Geral
+9,Rede e VPN,Infraestrutura
+10,Senha e desbloqueio,Acessos
