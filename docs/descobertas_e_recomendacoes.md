@@ -20,6 +20,8 @@
 | 7 | Na equipe de ERP, os 3 atendentes têm desempenho **muito parecido** (SLA de 57,7% a 59,8%, tempo médio de 30 a 32 h, de 730 a 768 chamados cada). O problema **não é individual**: está no **processo e na relação entre demanda e capacidade** da equipe. | `sql/09_ranking_atendentes.sql` |
 | 8 | **Setembro (1.320) e outubro (1.275)** foram os meses com mais chamados abertos, coincidindo com a queda do SLA do ERP. Porém, em **agosto** o volume foi normal (1.086) e o SLA do ERP já tinha caído, então o **volume sozinho não explica** a queda: a **complexidade** dos chamados também pesou. Em **dezembro**, o saldo entre abertos e resolvidos foi o maior do ano (**+74**), deixando um backlog para janeiro. | `sql/10_evolucao_mensal.sql` |
 | 9 | Chamados abertos na **sexta-feira depois das 14h** ficam fora do prazo em **61% a 69%** dos casos, contra 4% a 17% nos demais horários. Eles são só **6%** dos chamados, mas respondem por **33%** de todos os estouros de SLA (536 de 1.627), porque atravessam o fim de semana e o SLA é contado em horas corridas. | `notebooks/02_analise_exploratoria.ipynb` |
+| 10 | **Hardware (12,5%)**, **ERP - Pagamentos (11,5%)** e **ERP - Pedidos (10,5%)** reabrem **2 a 3 vezes mais** que as demais categorias (3% a 5%) e têm a menor satisfação (CSAT de 58% a 67%, contra 77% a 83% nas outras). Retrabalho e insatisfação andam juntos. | `notebooks/02_analise_exploratoria.ipynb` |
+| 11 | Dos **73 chamados em aberto** em 31/12/2025, **4 têm mais de 30 dias** (de 69 a 97 dias). Todos são de **ERP** e foram abertos entre **25/09 e 23/10**, no pico de problemas da equipe: chamados "esquecidos" no backlog. | `notebooks/02_analise_exploratoria.ipynb` |
 
 ---
 
@@ -35,9 +37,9 @@
 - **Ação:** resposta automática com número e prazo do chamado; triagem que direcione demandas simples (senha, dúvidas, acesso) para o Chatbot ou o Portal; meta de primeira resposta para o e-mail (ex.: até 30 min).
 - **Impacto esperado:** atendimento inicial mais rápido e maior resolução no 1º contato.
 
-### 3. Alertar antes de o prazo estourar
+### 3. Alertar antes de o prazo estourar e acompanhar o backlog antigo
 - **Problema:** cumprir o prazo é o que mais pesa na satisfação: 81,3% de clientes satisfeitos dentro do SLA contra 39,6% fora dele.
-- **Ação:** alerta no painel de chamados em risco (ex.: 80% do prazo consumido) e reunião semanal rápida sobre chamados em risco e backlog.
+- **Ação:** alerta no painel de chamados em risco (ex.: 80% do prazo consumido), indicador de **idade do backlog** (aging) para que nenhum chamado fique esquecido e reunião semanal rápida sobre chamados em risco e backlog.
 - **Impacto esperado:** agir antes do estouro, protegendo o SLA e a satisfação.
 
 ### 4. Tratar o "efeito sexta-feira" na regra e na operação
