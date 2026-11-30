@@ -18,6 +18,7 @@
 | 5 | Apenas **2 das 10 categorias** (as de ERP) concentram **57%** dos chamados fora do prazo (**927 de 1.627**), um típico efeito de Pareto. | `sql/07_gargalo_por_categoria.sql` |
 | 6 | Cumprir o prazo é decisivo para a satisfação: **81,3%** dos clientes atendidos dentro do SLA ficam satisfeitos, contra **39,6%** fora dele (**41,7 pontos** de diferença). A nota média cai de **4,17** para **3,14**. | `sql/08_csat_vs_sla.sql` |
 | 7 | Na equipe de ERP, os 3 atendentes têm desempenho **muito parecido** (SLA de 57,7% a 59,8%, tempo médio de 30 a 32 h, de 730 a 768 chamados cada). O problema **não é individual**: está no **processo e na relação entre demanda e capacidade** da equipe. | `sql/09_ranking_atendentes.sql` |
+| 8 | **Setembro (1.320) e outubro (1.275)** foram os meses com mais chamados abertos, coincidindo com a queda do SLA do ERP. Porém, em **agosto** o volume foi normal (1.086) e o SLA do ERP já tinha caído, então o **volume sozinho não explica** a queda: a **complexidade** dos chamados também pesou. Em **dezembro**, o saldo entre abertos e resolvidos foi o maior do ano (**+74**), deixando um backlog para janeiro. | `sql/10_evolucao_mensal.sql` |
 
 ---
 
