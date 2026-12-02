@@ -126,7 +126,8 @@ PAGINAS = [
 KPIS = [icone_alvo, icone_relogio, icone_balao, icone_check, icone_estrela, icone_fila]
 
 
-def desenhar(pagina_ativa, nome_arquivo, com_kpis=True, menu_detalhado=False):
+def desenhar(pagina_ativa, nome_arquivo, com_kpis=True, menu_detalhado=False,
+             linhas=(LINHA2, LINHA3), meio=MEIO, kpis=KPIS, linhas_inteiras=()):
     img = Image.new("RGB", (round(W * S), round(H * S)), FUNDO)
     d = ImageDraw.Draw(img)
 
@@ -161,8 +162,9 @@ def desenhar(pagina_ativa, nome_arquivo, com_kpis=True, menu_detalhado=False):
 
     # ---- cartões dos KPIs
     if com_kpis:
-        largura = (X1 - X0 - 5 * 12) / 6
-        for i, icone in enumerate(KPIS):
+        n = len(kpis)
+        largura = (X1 - X0 - (n - 1) * 12) / n
+        for i, icone in enumerate(kpis):
             x0 = X0 + i * (largura + 12)
             x1 = x0 + largura
             destaque = i == 0
@@ -176,9 +178,12 @@ def desenhar(pagina_ativa, nome_arquivo, com_kpis=True, menu_detalhado=False):
             icone(d, cx, cy, AMBAR if destaque else "#B45309")
 
     # ---- cartões dos gráficos (2 x 2)
-    for (y0, y1) in (LINHA2, LINHA3):
-        cartao(d, X0, y0, MEIO - 6, y1)
-        cartao(d, MEIO + 6, y0, X1, y1)
+    for (y0, y1) in linhas:
+        if (y0, y1) in linhas_inteiras:      # cartão único, de ponta a ponta
+            cartao(d, X0, y0, X1, y1)
+        else:
+            cartao(d, X0, y0, meio - 6, y1)
+            cartao(d, meio + 6, y0, X1, y1)
 
     # ---- rodapé
     d.text(p(X1, 706), "Dados fictícios para fins de portfólio · Fonte: PostgreSQL (modelo estrela)",
@@ -190,3 +195,13 @@ def desenhar(pagina_ativa, nome_arquivo, com_kpis=True, menu_detalhado=False):
 
 # Fundo único para todas as páginas: o menu é montado no Power BI
 desenhar(None, "fundo_powerbi.png")
+
+# Página "Análise de Desempenho": sem os cartões de KPI e com a grade 2 x 2 mais alta
+# (o seletor de métrica fica entre o título e a grade)
+desenhar(None, "fundo_powerbi_analise.png", com_kpis=False,
+         linhas=((120, 405), (417, 690)), meio=792)
+
+# Página "Operação e Backlog": 4 KPIs, 2 gráficos lado a lado e uma tabela larga embaixo
+desenhar(None, "fundo_powerbi_operacao.png",
+         kpis=[icone_fila, icone_relogio, icone_alvo, icone_check],
+         linhas=((200, 420), (432, 690)), linhas_inteiras=((432, 690),))
